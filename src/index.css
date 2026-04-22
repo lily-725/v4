@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", "Georgia", serif;
+  
+  --color-parchment: #F4F1EA;
+  --color-parchment-light: #fcfaf7;
+  --color-ink: #1A1A1A;
+  --color-cinnabar: #8C2A2A;
+  --color-cinnabar-dark: #6b1f1f;
+  --color-oldgold: #9c8449;
+}
+
+@layer base {
+  body {
+    @apply bg-parchment text-ink font-serif overflow-hidden antialiased;
+  }
+}
+
+@layer components {
+  .historical-line {
+    @apply w-[2px] h-[240px] bg-cinnabar absolute top-0 left-[60px] z-10;
+  }
+
+  .watermark {
+    @apply absolute text-[220px] font-[900] text-black/[0.03] top-[150px] -left-[50px] z-0 pointer-events-none tracking-[-10px] leading-none;
+    font-family: var(--font-sans);
+  }
+
+  .stamp {
+    @apply w-[100px] h-[100px] border-[3px] border-cinnabar text-cinnabar flex items-center justify-center text-center font-bold text-[18px] leading-[1.2] -rotate-8 absolute bottom-[60px] left-[60px] opacity-80 z-20;
+    font-family: var(--font-serif);
+  }
+
+  .nav-button {
+    @apply border border-ink bg-transparent py-6 px-[60px] w-full max-w-[340px] text-center cursor-pointer transition-all duration-300 ease-out uppercase font-light tracking-[4px] text-xl;
+    font-family: var(--font-sans);
+  }
+
+  .nav-button:hover {
+    @apply bg-ink text-parchment scale-[1.02];
+  }
+
+  .vertical-rail {
+    @apply [writing-mode:vertical-rl] rotate-180 absolute right-[30px] top-1/2 -translate-y-1/2 text-[10px] uppercase tracking-[3px] text-black/40 font-sans;
+  }
+
+  .glass-panel {
+    @apply bg-white/30 backdrop-blur-sm;
+  }
+}
+
+/* Custom Marker Pulse */
+.marker-pulse {
+  background-color: var(--color-cinnabar);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+  box-shadow: 0 0 0 0 rgba(140, 42, 42, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.marker-inner {
+  width: 6px;
+  height: 6px;
+  background-color: white;
+  border-radius: 50%;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(140, 42, 42, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(140, 42, 42, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(140, 42, 42, 0); }
+}
+
+/* Hide Scrollbars */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Map Overlay Fade */
+.leaflet-container {
+  background: #f4f1ea !important;
+}
+
